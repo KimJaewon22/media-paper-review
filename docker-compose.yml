@@ -1,0 +1,130 @@
+# Qdrant는 항상, Airflow 3는 `--profile airflow`일 때만 띄운다. 컨테이너 미실행(이 PC에 Docker 없음).
+# 공식 3.4.1 Compose(https://airflow.apache.org/docs/apache-airflow/stable/docker-compose.yaml)를
+# LocalExecutor로 줄였다. 비밀값은 .env에서 받고 기본값이 없다. 없으면 airflow-init/postgres가 실패한다.
+x-airflow-common: &airflow-common
+  image: paper-agent-airflow:3.4.1
+  build:
+    context: ./airflow
+    dockerfile_inline: |
+      FROM apache/airflow:3.4.1-python3.12
+      RUN pip install --no-cache-dir torch --index-url https://download.pytorch.org/whl/cpu
+      RUN pip install --no-cache-dir "apache-airflow==3.4.1" "qdrant-client==1.21.0" "sentence-transformers>=3"
+  profiles: [airflow]
+  environment: &airflow-env
+    AIRFLOW__CORE__EXECUTOR: LocalExecutor
+    AIRFLOW__CORE__AUTH_MANAGER: airflow.providers.fab.auth_manager.fab_auth_manager.FabAuthManager
+    AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg://airflow:${AIRFLOW_DB_PASSWORD:-}@postgres/airflow
+    AIRFLOW__CORE__FERNET_KEY: ${AIRFLOW_FERNET_KEY:-}
+    AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: "true"
+    AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+    AIRFLOW__CORE__EXECUTION_API_SERVER_URL: http://airflow-apiserver:8080/execution/
+    AIRFLOW__API_AUTH__JWT_SECRET: ${AIRFLOW_JWT_SECRET:-}
+    AIRFLOW__SCHEDULER__ENABLE_HEALTH_CHECK: "true"
+    PYTHONPATH: /opt/airflow/src
+    PAPER_AGENT_WORK: /opt/airflow/work
+    QDRANT_URL: http://qdrant:6333
+    HF_HOME: /opt/airflow/hf
+    OPENALEX_API_KEY: ${OPENALEX_API_KEY:-}
+    KCI_API_KEY: ${KCI_API_KEY:-}
+    CORPUS_STRATEGY: ${CORPUS_STRATEGY:-core}
+    CORPUS_PER_JOURNAL: ${CORPUS_PER_JOURNAL:-200}
+    CORPUS_CARRY_FROM: ${CORPUS_CARRY_FROM:-latest}
+    CORPUS_TARGET: ${CORPUS_TARGET:-5000}
+    CORPUS_MAX_REQUESTS: ${CORPUS_MAX_REQUESTS:-200}
+    CORPUS_EMBEDDER: ${CORPUS_EMBEDDER:-bge-m3}
+    CORPUS_KCI: ${CORPUS_KCI:-off}
+  volumes:
+    - ./airflow/dags:/opt/airflow/dags
+    - ./src:/opt/airflow/src:ro
+    - ./.work:/opt/airflow/work
+    - ${HF_CACHE_DIR:-./.work/hf}:/opt/airflow/hf
+    - airflow-logs:/opt/airflow/logs
+  user: "${AIRFLOW_UID:-50000}:0"
+
+x-airflow-service: &airflow-service
+  <<: *airflow-common
+  restart: unless-stopped
+  depends_on:
+    postgres:
+      condition: service_healthy
+    qdrant:
+      condition: service_started
+    airflow-init:
+      condition: service_completed_successfully
+
+services:
+  qdrant:
+    image: qdrant/qdrant:v1.21.0
+    ports:
+      - "127.0.0.1:6333:6333"
+    volumes:
+      - qdrant-storage:/qdrant/storage
+    restart: unless-stopped
+
+  postgres:
+    image: postgres:16
+    profiles: [airflow]
+    environment:
+      POSTGRES_USER: airflow
+      POSTGRES_PASSWORD: ${AIRFLOW_DB_PASSWORD:-}
+      POSTGRES_DB: airflow
+    volumes:
+      - airflow-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "airflow"]
+      interval: 10s
+      retries: 5
+      start_period: 5s
+    restart: unless-stopped
+
+  airflow-init:
+    <<: *airflow-common
+    depends_on:
+      postgres:
+        condition: service_healthy
+    entrypoint: /bin/bash
+    command:
+      - -c
+      - |
+        set -e
+        for name in AIRFLOW_DB_PASSWORD AIRFLOW_ADMIN_PASSWORD AIRFLOW_FERNET_KEY AIRFLOW_JWT_SECRET; do
+          if [ -z "$${!name}" ]; then echo "$$name 이(가) .env에 없습니다." >&2; exit 1; fi
+        done
+        /entrypoint airflow db migrate
+        /entrypoint airflow users create --role Admin --username admin --firstname admin --lastname admin \
+          --email admin@example.invalid --password "$$AIRFLOW_ADMIN_PASSWORD"
+    environment:
+      <<: *airflow-env
+      AIRFLOW_DB_PASSWORD: ${AIRFLOW_DB_PASSWORD:-}
+      AIRFLOW_ADMIN_PASSWORD: ${AIRFLOW_ADMIN_PASSWORD:-}
+      AIRFLOW_FERNET_KEY: ${AIRFLOW_FERNET_KEY:-}
+      AIRFLOW_JWT_SECRET: ${AIRFLOW_JWT_SECRET:-}
+
+  airflow-apiserver:
+    <<: *airflow-service
+    command: api-server
+    ports:
+      - "127.0.0.1:8080:8080"
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "http://localhost:8080/api/v2/monitor/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+
+  airflow-scheduler:
+    <<: *airflow-service
+    command: scheduler
+
+  airflow-dag-processor:
+    <<: *airflow-service
+    command: dag-processor
+
+  airflow-triggerer:
+    <<: *airflow-service
+    command: triggerer
+
+volumes:
+  qdrant-storage:
+  airflow-db:
+  airflow-logs:

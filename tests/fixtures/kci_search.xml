@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 지어낸 응답. 구조만 실제 응답과 같다. -->
+<MetaData>
+  <outputData>
+    <result><total>2</total></result>
+    <record>
+      <journalInfo>
+        <journal-name>한국언론학보</journal-name>
+        <publisher-name>한국언론학회</publisher-name>
+        <pub-year>2021</pub-year><pub-mon>04</pub-mon><volume>65</volume><issue>2</issue>
+      </journalInfo>
+      <articleInfo article-id="ART000000001">
+        <title-group>
+          <article-title lang="original">알고리즘 추천 뉴스 이용과 신뢰</article-title>
+          <article-title lang="english">Algorithmic News Use and Trust</article-title>
+        </title-group>
+        <author-group><author english="Gildong Hong">홍길동(가상대학교)</author></author-group>
+        <abstract-group>
+          <abstract lang="original">이 연구는 알고리즘 추천 뉴스 이용이 뉴스 신뢰에 미치는 영향을 설문 자료로 분석하였다.</abstract>
+          <abstract lang="english">This study examines algorithmic news.</abstract>
+        </abstract-group>
+        <doi></doi>
+        <citation-count kci="7" wos="0">7</citation-count>
+      </articleInfo>
+    </record>
+    <record>
+      <journalInfo><journal-name>다른 학술지</journal-name><pub-year>2020</pub-year></journalInfo>
+      <articleInfo article-id="ART000000002">
+        <title-group><article-title lang="original">다른 논문</article-title></title-group>
+      </articleInfo>
+    </record>
+  </outputData>
+</MetaData>

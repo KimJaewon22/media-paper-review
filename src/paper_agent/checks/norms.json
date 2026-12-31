@@ -1,0 +1,63 @@
+{
+ "verified": false,
+ "note": "초안. 분야 연구자가 검토하기 전이다. sources는 knowledge/의 항목 ID이며, basis가 editor_draft인 줄은 출처 확인 없이 쓴 초안 판단이다.",
+ "designs": {
+  "survey": {
+   "normal": [
+    {"id": "N-SV-1", "text": "온라인 패널이나 편의표본을 쓰고 이를 한계로 밝힌 것. 표본 자체만으로는 결함이 아니다.", "sources": ["MP-SV-06", "RS-SVY-04"]},
+    {"id": "N-SV-2", "text": "자기보고 척도와 단면 설계를 쓰고 결과를 관계나 연관으로 서술한 것.", "sources": ["RS-MED-03", "MP-SV-16"]},
+    {"id": "N-SV-3", "text": "기존 척도를 줄이거나 번안하고 출처, 문항 수, 신뢰도를 밝힌 것.", "sources": ["RS-QUANT-03", "MP-SV-21"]},
+    {"id": "N-SV-4", "text": "기술 통계 중심의 탐색적 연구에서 사전 검정력 분석이 없는 것.", "sources": [], "basis": "editor_draft"}],
+   "problem": [
+    {"id": "P-SV-1", "text": "비확률 표본의 비율을 모집단 수치로 단정하거나 표본 밖 집단으로 일반화한 것.", "sources": ["MP-SV-06", "MP-SV-08", "MP-SV-30"]},
+    {"id": "P-SV-2", "text": "단면 자료로 원인과 결과를 단정한 것.", "sources": ["RS-MED-03"]},
+    {"id": "P-SV-3", "text": "표본 크기, 모집 방법, 제외 기준 가운데 빠진 것이 있어 분석 표본을 알 수 없는 것.", "sources": ["RS-QUANT-02", "RS-SVY-01"]},
+    {"id": "P-SV-4", "text": "다문항 척도의 신뢰도나 문항 정보를 보고하지 않은 것.", "sources": ["RS-QUANT-03", "MP-SV-22"]},
+    {"id": "P-SV-5", "text": "같은 응답자, 같은 시점의 자기보고 변수로 관계를 검정하면서 공통방법편향을 전혀 언급하지 않은 것.", "sources": ["MP-SV-01", "RS-MEAS-04"]}]},
+  "experiment": {
+   "normal": [
+    {"id": "N-EX-1", "text": "학생 표본이나 온라인 실험으로 이론적 인과를 시험하고 일반화를 제한한 것.", "sources": [], "basis": "editor_draft"},
+    {"id": "N-EX-2", "text": "통제된 자극을 쓰고 생태학적 타당도의 한계를 밝힌 것.", "sources": ["MP-EX-10"]},
+    {"id": "N-EX-3", "text": "단기 효과만 측정한 것. 장기 효과를 주장하지 않았다면 결함이 아니다.", "sources": [], "basis": "editor_draft"}],
+   "problem": [
+    {"id": "P-EX-1", "text": "조작이 의도한 차이를 만들었는지 확인할 근거(조작 점검이나 사전 검사)가 없는 것.", "sources": ["MP-EX-01", "RS-EXP-03"]},
+    {"id": "P-EX-2", "text": "메시지 하나씩만 비교하고 메시지 유형 전체의 효과로 일반화한 것.", "sources": ["MP-EX-07"]},
+    {"id": "P-EX-3", "text": "조건별 인원, 배정 방법, 탈락이 빠진 것.", "sources": ["RS-EXP-01", "RS-EXP-02"]},
+    {"id": "P-EX-4", "text": "집단별 유의성 차이만으로 상호작용을 주장한 것.", "sources": ["MP-EX-20", "MP-EX-21"]},
+    {"id": "P-EX-5", "text": "처치 뒤에 측정한 변수를 통제변수로 넣은 것.", "sources": ["MP-EX-04"]}]},
+  "content_analysis": {
+   "normal": [
+    {"id": "N-CA-1", "text": "코더 2명이 표본 일부(대략 10% 이상)로 신뢰도를 확인하고 나머지를 나눠 코딩한 것.", "sources": ["RS-CA-02"]},
+    {"id": "N-CA-2", "text": "내용의 특징만 기술하고 수용자 효과를 주장하지 않은 것.", "sources": [], "basis": "editor_draft"},
+    {"id": "N-CA-3", "text": "특정 기간, 특정 플랫폼으로 범위를 정하고 이유를 밝힌 것.", "sources": ["RS-CSS-01"]}],
+   "problem": [
+    {"id": "P-CA-1", "text": "여러 명이 코딩했는데 우연을 보정한 신뢰도 계수나 변수별 수치가 없는 것.", "sources": ["RS-CA-03", "MP-CA-01"]},
+    {"id": "P-CA-2", "text": "검색어, 수집 기간, 제외 기준이 빠져 표본을 다시 만들 수 없는 것.", "sources": ["MP-CA-07", "RS-CSS-01"]},
+    {"id": "P-CA-3", "text": "분석 단위와 통계 단위가 어긋난 것.", "sources": ["MP-CA-06"]},
+    {"id": "P-CA-4", "text": "내용 분포만으로 이용자의 행동이나 효과를 단정한 것.", "sources": [], "basis": "editor_draft"}]},
+  "qualitative": {
+   "normal": [
+    {"id": "N-QL-1", "text": "표본이 작고 의도적으로 뽑은 것. 통계적 대표성을 요구하지 않는다.", "sources": ["MP-QL-11", "RS-QUAL-02"]},
+    {"id": "N-QL-2", "text": "성찰적 주제분석에서 코더 간 신뢰도 계수를 쓰지 않은 것.", "sources": ["MP-QL-03"]},
+    {"id": "N-QL-3", "text": "가설 대신 연구질문을 쓰고 수치 검정을 하지 않은 것.", "sources": [], "basis": "editor_draft"}],
+   "problem": [
+    {"id": "P-QL-1", "text": "참여자 선정, 자료 수집, 분석 절차가 부족해 해석 과정을 따라갈 수 없는 것.", "sources": ["RS-QUAL-03", "RS-QUAL-04", "MP-QL-09"]},
+    {"id": "P-QL-2", "text": "인용 자료 없이 주제를 주장하거나 소수 사례를 전체 경향으로 말한 것.", "sources": ["RS-QUAL-06"]},
+    {"id": "P-QL-3", "text": "포화에 도달했다고만 쓰고 판단 기준을 밝히지 않은 것.", "sources": ["MP-QL-01"]}]},
+  "platform_data": {
+   "normal": [
+    {"id": "N-PD-1", "text": "공개 게시물을 식별 정보 없이 분석하고 심의 면제나 비대상 판정을 밝힌 것.", "sources": ["RS-CSS-04"]},
+    {"id": "N-PD-2", "text": "플랫폼 하나만 다루고 결론을 그 플랫폼으로 한정한 것.", "sources": ["MP-CP-04"]}],
+   "problem": [
+    {"id": "P-PD-1", "text": "API나 검색어 표본을 전체 여론으로 해석한 것.", "sources": ["MP-CP-01", "MP-CP-03", "MP-CP-04"]},
+    {"id": "P-PD-2", "text": "자동 분류나 LLM 주석을 사람 코딩과 대조하지 않은 것.", "sources": ["RS-CSS-03", "MP-CP-16", "MP-CP-22"]},
+    {"id": "P-PD-3", "text": "수집 경로와 시점, 삭제 게시물, 봇 처리를 밝히지 않은 것.", "sources": ["RS-CSS-01", "RS-CSS-02", "MP-CP-06"]}]}
+ },
+ "all": {
+  "normal": [{"id": "N-ALL-1", "text": "저자가 한계로 인정하고 결론도 그 범위 안에 머문 것.", "sources": ["RS-QUANT-07"]}],
+  "problem": [
+   {"id": "P-ALL-1", "text": "초록, 본문, 표의 수치가 서로 다른 것.", "sources": [], "basis": "editor_draft"},
+   {"id": "P-ALL-2", "text": "제시한 연구문제나 가설 가운데 결과에서 답하지 않은 것이 있는 것.", "sources": [], "basis": "editor_draft"},
+   {"id": "P-ALL-3", "text": "사람을 대상으로 했는데 윤리 심의, 면제, 동의에 대한 언급이 없는 것.", "sources": [], "basis": "editor_draft"},
+   {"id": "P-ALL-4", "text": "본문에서 인용한 문헌이 참고문헌에 없는 것.", "sources": [], "basis": "editor_draft"}]}
+}

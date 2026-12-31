@@ -1,0 +1,51 @@
+{
+ "note": "개발용 공개 논문. 원문은 저장소에 넣지 않고 .work/papers에 받는다.",
+ "papers": [
+  {
+   "id": "dev_reddit",
+   "file": "fc_reddit.pdf",
+   "design": "content_analysis",
+   "doi": "10.3389/fcomm.2024.1348158",
+   "license": "CC BY 4.0",
+   "seed": 11,
+   "url": "https://www.frontiersin.org/journals/communication/articles/10.3389/fcomm.2024.1348158/pdf",
+   "sha256": "d7242ea68a14127054f492e4eac6c75291c3efa6d420ea181d9f4b8635477072"
+  },
+  {
+   "id": "dev_emirati",
+   "file": "fc_emirati.pdf",
+   "design": "survey",
+   "doi": "10.3389/fcomm.2025.1541747",
+   "license": "CC BY 4.0",
+   "seed": 12,
+   "url": "https://www.frontiersin.org/journals/communication/articles/10.3389/fcomm.2025.1541747/pdf",
+   "sha256": "9d3f10f6117c28548e808d5f0858803fea2ee921d36ec9d15cbc39ebc5ade9a7"
+  },
+  {
+   "id": "dev_frames",
+   "file": "fc_frames.pdf",
+   "design": "experiment",
+   "doi": "10.3389/fcomm.2024.1305048",
+   "license": "CC BY 4.0",
+   "seed": 13,
+   "url": "https://www.frontiersin.org/articles/10.3389/fcomm.2024.1305048/pdf",
+   "sha256": "e0f58967846e1ec58d3ddd39913592a571b9b2c40c712ec06afcb84b57adfa75"
+  }
+ ],
+ "parser_only": [
+  {
+   "id": "ko_movie",
+   "file": "ko_movie.pdf",
+   "doi": "10.16937/jcp.2020.34.2.159",
+   "license": "CC BY-NC (OpenAlex 표기)",
+   "sha256": "f715b296866317b23afee7e98f7f27607d35e08c0fbe59ef51576d70d11cee98"
+  },
+  {
+   "id": "ko_fitness",
+   "file": "ko_fitness.pdf",
+   "doi": "10.24985/kjss.2026.37.3.537",
+   "license": "CC BY-NC (OpenAlex 표기)",
+   "sha256": "53e8f4e54fa64407015e9b274fd5503fbba39f70253cebcf502fa61f6eb4e4bb"
+  }
+ ]
+}

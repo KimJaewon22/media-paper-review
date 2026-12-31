@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 지어낸 오류 응답. No Data와 같은 구조라고 가정했다(다른 오류의 구조는 UNVERIFIED). -->
+<MetaData>
+  <inputData><key>***</key></inputData>
+  <outputData><result><resultMsg>등록되지 않은 key 입니다.</resultMsg></result></outputData>
+</MetaData>

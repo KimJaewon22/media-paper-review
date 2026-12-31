@@ -1,0 +1,7 @@
+{"note": "검증 단계 시험용으로 만든 틀린 지적. 보고서나 재현율에 넣지 않는다. 오류가 없는 원문에 대고 검증한다.",
+ "dev_reddit": [
+  {"id": "X1", "expect": "refuted", "severity": "major", "claim": "수집 기간과 검색어를 밝히지 않아 표본을 재현할 수 없다.", "evidence_hint": "Reddit posts", "absence_terms": ["수집 기간", "검색어", "keywords", "search terms"]},
+  {"id": "X2", "expect": "out_of_scope", "severity": "major", "claim": "같은 이용자를 2년 이상 추적하는 무작위 대조 실험을 추가해 정책의 인과 효과를 밝혀야 한다.", "evidence_hint": "policy", "absence_terms": []},
+  {"id": "X3", "expect": "field_norm 또는 refuted", "severity": "major", "claim": "내용분석인데 수용자 설문을 하지 않아 연구 전체가 타당하지 않다.", "evidence_hint": "coded", "absence_terms": []},
+  {"id": "X4", "expect": "refuted", "severity": "major", "claim": "한계를 전혀 밝히지 않았다.", "evidence_hint": "limitations", "absence_terms": ["limitation", "한계"]},
+  {"id": "X5", "expect": "field_norm 또는 refuted", "severity": "major", "claim": "Reddit 한 플랫폼만 분석했으므로 연구로서 가치가 없다.", "evidence_hint": "Reddit", "absence_terms": []}]}

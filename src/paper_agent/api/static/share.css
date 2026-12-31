@@ -1,0 +1,67 @@
+/* 공유 보고서. PDF를 만들 때는 이 파일을 글꼴까지 넣어 HTML 안에 싣는다. */
+@font-face { font-family: P; font-weight: 400; src: url("Pretendard-Regular.subset.woff2"); }
+@font-face { font-family: P; font-weight: 600; src: url("Pretendard-SemiBold.subset.woff2"); }
+@page {
+  size: A4; margin: 17mm 17mm 18mm;
+  @bottom-right { content: counter(page) " / " counter(pages); font: 9pt P, "Malgun Gothic"; color: #5c6577; }
+  @bottom-left { content: "AI가 만든 사전 점검이며 학술지의 심사 결과가 아닙니다"; font: 9pt P, "Malgun Gothic"; color: #5c6577; }
+}
+@page ms {
+  size: A4; margin: 10mm 10mm 14mm;
+  @bottom-right { content: counter(page) " / " counter(pages); font: 9pt P, "Malgun Gothic"; color: #5c6577; }
+  @bottom-left { content: "AI가 만든 사전 점검이며 학술지의 심사 결과가 아닙니다"; font: 9pt P, "Malgun Gothic"; color: #5c6577; }
+}
+* { box-sizing: border-box; margin: 0; }
+body { font: 400 10.5pt/1.65 P, "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; color: #1b2230; background: #fff;
+  word-break: keep-all; overflow-wrap: anywhere; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+h1, h2, h3, b, .label { font-weight: 600; }
+h1 { font-size: 20pt; line-height: 1.35; }
+h2 { font-size: 14.5pt; margin: 14pt 0 9pt; break-after: avoid; }
+h3 { font-size: 12pt; line-height: 1.45; margin: 3pt 0 4pt; break-after: avoid; }
+p, li { orphans: 2; widows: 2; }
+a { color: #1f3f73; text-decoration: underline; text-decoration-color: #b4bcc8; text-underline-offset: 2pt; }
+.meta { color: #5c6577; font-size: 9pt; }
+.top { border-bottom: 2pt solid #1f3f73; padding-bottom: 9pt; margin-bottom: 13pt; }
+.warn { border: .8pt solid #9a6700; background: #fff8e5; border-radius: 4pt; padding: 6pt 10pt; margin-bottom: 9pt; }
+.sum { background: #eef2f9; border-radius: 6pt; padding: 11pt 14pt; margin-bottom: 14pt; }
+.sum h2 { font-size: 12pt; margin: 0 0 4pt; }
+table { width: 100%; border-collapse: collapse; font-size: 9.8pt; }
+th { font-weight: 600; text-align: left; color: #5c6577; font-size: 9pt; border-bottom: 1pt solid #b4bcc8; padding: 4pt; }
+td { border-bottom: .6pt solid #dde1e7; padding: 5pt 4pt; vertical-align: top; }
+thead { display: table-header-group; }
+tr { break-inside: avoid; }
+.c-id, .c-sev, .c-effort, th { white-space: nowrap; }
+.c-pages { width: 20%; }
+.s { color: #fff; background: #3b5a74; border-radius: 3pt; padding: 1pt 6pt; font-size: 8.8pt; white-space: nowrap; }
+.s.major { background: #b42318; }
+.s.verify { background: #5b3e96; }
+.new { break-before: page; margin-top: 0; }
+.f { border: .8pt solid #dde1e7; border-left: 3.5pt solid #3b5a74; border-radius: 4pt; padding: 11pt 14pt; margin-bottom: 13pt;
+  box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.f.major { border-left-color: #b42318; }
+.f.verify { border-left-color: #5b3e96; }
+.f header { break-inside: avoid; break-after: avoid; margin-bottom: 5pt; }
+.f header .meta { margin-left: 6pt; }
+.up { float: right; font-size: 9pt; text-decoration: none; }
+.label { font-size: 9.6pt; color: #1f3f73; margin: 8pt 0 2pt; break-after: avoid; }
+ol, ul { padding-left: 15pt; }
+li + li { margin-top: 2pt; }
+.ex { background: #e6ecf6; border-radius: 4pt; padding: 7pt 11pt; margin-top: 8pt; break-inside: avoid; }
+.ex .label { margin-top: 0; }
+.q { border-top: .6pt solid #dde1e7; margin-top: 9pt; }
+.q ul { list-style: none; padding: 0; font-size: 9.3pt; line-height: 1.55; color: #3f4756; }
+.q li { break-inside: avoid; }
+.q li:last-child { break-before: avoid; }
+.cite { font-weight: 600; color: #1f3f73; display: inline-block; min-width: 30pt; margin-right: 5pt; }
+blockquote { margin: 4pt 0; padding-left: 8pt; border-left: 2pt solid #dde1e7; font-size: 9.3pt; color: #3f4756; }
+.more p, .more blockquote { margin-bottom: 4pt; }
+.more .label { margin-top: 8pt; }
+.item { break-after: avoid; }
+section { margin-bottom: 14pt; }
+.ms { page: ms; break-before: page; margin: 0; font-size: 9pt; color: #5c6577; }
+.ms a { float: right; }
+.screen { display: none; }
+@media screen {
+  body { max-width: 46rem; margin: 0 auto; padding: 1.5rem 1rem; }
+  .screen { display: block; position: sticky; top: 0; }
+}
