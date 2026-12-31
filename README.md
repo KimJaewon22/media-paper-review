@@ -1,10 +1,17 @@
 # media-paper-review
 
+**논문을 투고하기 전에, 고칠 곳과 그 근거가 되는 문장을 함께 보여 줍니다.**
+
 [![ci](https://github.com/KimJaewon22/media-paper-review/actions/workflows/ci.yml/badge.svg)](https://github.com/KimJaewon22/media-paper-review/actions/workflows/ci.yml)
+![Python 3.12](https://img.shields.io/badge/Python-3.12-1F3B73)
+![LangGraph](https://img.shields.io/badge/LangGraph-1F3B73)
+![FastAPI](https://img.shields.io/badge/FastAPI-1F3B73)
 
-미디어·커뮤니케이션 논문을 투고하기 전에 점검하는 로컬 웹 도구입니다. PDF를 올리면 고칠 곳을 **쪽 번호, 원문 인용, 수정 예시**와 함께 우선순위로 정리합니다.
+![검토 결과 화면. 왼쪽에 지적 목록, 가운데에 지적의 이유와 원고에서 인용한 문장, 오른쪽에 그 문장이 강조된 원고가 보입니다](docs/result-screen.png)
 
-학회 논문을 직접 써 본 경험에서 시작했습니다. 심사 결과를 예측하거나 심사를 대신하지 않습니다. 구현에는 Claude Code를 사용했습니다.
+<sub>화면 설명용 가상 원고와 직접 작성한 예시 지적입니다. AI의 실제 검토 결과가 아닙니다.</sub>
+
+미디어·커뮤니케이션 논문을 위한 로컬 웹 도구입니다. PDF를 올리면 고칠 곳을 쪽 번호, 원문 인용, 수정 방법과 함께 우선순위로 정리합니다. 학회 논문을 직접 써 본 경험에서 시작했고, 구현에는 Claude Code를 사용했습니다. 심사 결과를 예측하거나 심사를 대신하지 않습니다.
 
 ## 풀려는 문제
 
@@ -33,11 +40,20 @@ LLM에게 논문 심사를 맡기면 세 가지 문제가 자주 생깁니다.
 
 ## 구조
 
+```mermaid
+flowchart LR
+    A[원고 PDF] --> B[전처리]
+    B --> C[그림 읽기<br/>있을 때만]
+    C --> D[원고 검토]
+    D --> E[근거 검증]
+    E --> F[인용문·수치 확인]
+    F --> G[보고서]
+    H[(문헌 색인<br/>BM25 + BGE-M3)] -. 읽어 볼 만한 문헌 .-> G
+    classDef ai fill:#1F3B73,color:#fff,stroke:#1F3B73
+    class C,D,E ai
 ```
-[원고] PDF → 전처리(코드) → 그림 읽기(있을 때만) → 원고 검토 → 근거 검증 → 최종 확인(코드) → 보고서
 
-[문헌] OpenAlex → 정규화·중복 제거 → 품질 검사 → BGE-M3 임베딩 → Qdrant → 색인 점검 → 교체
-```
+파란 단계만 AI가 맡고, 나머지는 코드가 합니다.
 
 | 역할 | 방법 |
 |---|---|
