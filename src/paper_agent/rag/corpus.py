@@ -45,6 +45,10 @@ class SwapRefused(RuntimeError):
     pass
 
 
+class EmbedLimit(RuntimeError):
+    pass
+
+
 @dataclass
 class CorpusConfig:
     target: int = 400
@@ -62,6 +66,7 @@ class CorpusConfig:
     max_dup_rate: float = 0.05
     max_queries: int = 200
     opener: object = None  # 시험용 가짜 urlopen
+    max_new_embeddings: int | None = None  # 새로 계산할 벡터가 이보다 많으면 계산 전에 멈춘다
     strategy: str = "linked"  # linked: 인용 많은 해외 시드와 참고문헌, balanced: 국내외와 최근 논문을 섞음, core: 이전 색인에 핵심 국내 학술지를 더함
     per_journal: int = 200  # core에서 핵심 학술지 하나의 상한
     domestic: int = 0  # balanced에서 국내 학술지 편수
@@ -348,6 +353,8 @@ def embed(run_dir: Path, config: CorpusConfig) -> dict:
                 cached = _saved_vectors(other, embedder.name, config.prefix) | cached
     # 길이가 비슷한 글끼리 묶어야 채움 토큰이 적어 빠르다
     missing = sorted((i for i, key in enumerate(keys) if key not in cached), key=lambda i: (len(texts[i]), i))
+    if config.max_new_embeddings is not None and len(missing) > config.max_new_embeddings:
+        raise EmbedLimit(f"새로 임베딩할 논문 {len(missing)}편 > 상한 {config.max_new_embeddings}편. 계산하지 않았습니다.")
     for start in range(0, len(missing), config.embed_chunk):
         chunk = missing[start:start + config.embed_chunk]
         found = np.asarray(embedder.encode([texts[i] for i in chunk]), dtype=np.float32)

@@ -97,3 +97,16 @@ def test_default_settings_keep_the_current_index_shape(loaded, monkeypatch):
     settings = loaded["functions"]["harvest"].__globals__["_config"]()
     assert (settings.strategy, settings.carry_from, settings.kci) == ("core", "latest", "off")
     assert settings.target // 2 >= 2500 and settings.max_requests >= 10 * 20
+
+
+def test_environment_can_turn_off_retries(monkeypatch, request):
+    monkeypatch.setenv("CORPUS_RETRIES", "0")
+    assert request.getfixturevalue("loaded")["options"]["default_args"]["retries"] == 0
+
+
+def test_embed_limit_is_read_from_environment(loaded, monkeypatch):
+    make = loaded["functions"]["harvest"].__globals__["_config"]
+    monkeypatch.delenv("CORPUS_MAX_NEW_EMBEDDINGS", raising=False)
+    assert make().max_new_embeddings is None
+    monkeypatch.setenv("CORPUS_MAX_NEW_EMBEDDINGS", "1000")
+    assert make().max_new_embeddings == 1000

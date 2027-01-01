@@ -1,7 +1,35 @@
 # corpus_refresh
 
-**컨테이너 미실행.** 이 PC에는 Docker가 없다. 확인한 것은 Compose의 YAML 구문과 DAG의 구조 시험(가짜 `airflow.sdk`)뿐이다.
-이미지 빌드, DAG 파싱, 태스크 실행은 모두 미실행이다. Airflow 없이도 CLI로 전부 실행된다.
+**컨테이너 미실행.** 이 PC에는 Docker가 없다. 컨테이너는 Compose의 YAML 구문만 확인했고 이미지 빌드와 컨테이너 안의
+실행은 미실행이다. DAG 파싱과 태스크 실행은 WSL의 Airflow 3.4.1에서 확인했다([기록](../docs/results/airflow_run.md)).
+Airflow 없이도 CLI로 전부 실행된다.
+
+## WSL (Docker 없이, sudo 없이)
+
+Ubuntu에서 저장소 폴더로 가서 차례로 돌린다. 설치와 데이터는 `~/pa-airflow/`에 두며 원본 `.work`는 읽기만 한다.
+
+    bash airflow/wsl/install.sh                                    # uv, Python 3.12, Airflow 3.4.1, torch(CPU)
+    HF_SOURCE=/mnt/c/Users/<사용자>/.cache/huggingface/hub/models--BAAI--bge-m3 bash airflow/wsl/copy_data.sh
+    bash airflow/wsl/fake_run.sh                                   # 가짜 데이터 8단계
+    bash airflow/wsl/gate.sh                                       # 실제 실행 전 확인
+    bash airflow/wsl/real_run.sh <YYYY-MM-DD>                      # dags test 1회
+    bash airflow/wsl/standalone.sh                                 # 화면: http://localhost:8080 (사용자 admin)
+
+- 비밀번호는 `~/pa-airflow/home/simple_auth_manager_passwords.json.generated`에 생긴다.
+- 같은 날짜를 같은 조건으로 다시 돌리려면 그 실행의 `harvest_meta.json`에 적힌 `carry_from`을 넘긴다(2026-12-31은
+  `bash airflow/wsl/standalone.sh 2026-12-24`). 빼면 그 사이에 생긴 실행을 이어받아 다시 수집한다. logical date는 같은
+  UTC 날짜의 다른 시각으로 고른다.
+- DAG를 켜면 지난 주기의 예약 실행이 하나 바로 생긴다. 요청을 쓰고 20분 남짓 걸렸다.
+- `start_date`(2026-12-27)보다 앞선 날짜의 `dags test`는 태스크 0개로 success가 된다.
+- `env.sh`를 읽지 않은 터미널에서 `airflow`를 쓰면 원본 `.work`를 가리킬 수 있다.
+
+`env.sh`가 정하는 한도(결정 기록 [018](../docs/decisions/018-airflow-run-limits.md)):
+
+| 환경변수 | 값 | 뜻 |
+|---|---|---|
+| `CORPUS_RETRIES` | 0 | DAG 재시도 횟수(기본 2) |
+| `CORPUS_MAX_NEW_EMBEDDINGS` | 1000 | 새로 계산할 벡터가 넘으면 계산 전에 멈춤(기본 상한 없음) |
+| `CORPUS_MAX_REQUESTS` | 198 | 실행 하나의 OpenAlex 요청 상한 |
 
 ## CLI
 

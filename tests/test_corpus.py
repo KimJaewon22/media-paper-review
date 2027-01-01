@@ -262,3 +262,21 @@ def test_colab_vectors_are_reused_and_benchmark():
     assert corpus.embed(run_dir, cfg)["computed"] == 0
     result = benchmark(HashEmbedder(), texts, sample=100, totals=(400,))
     assert result["n"] == 40 and result["peak_memory_mb"] > 0 and "400" in result["projected_seconds"]
+
+
+def test_embed_stops_before_computing_when_new_papers_exceed_limit():
+    class Counting(HashEmbedder):
+        calls = 0
+
+        def encode(self, texts):
+            self.calls += 1
+            return super().encode(texts)
+
+    run_dir = corpus.run_dir_for("2026-12-22")
+    embedder = Counting()
+    corpus.run_pipeline(run_dir, config(embedder=embedder), until="quality_gate")
+    with pytest.raises(corpus.EmbedLimit, match="40"):
+        corpus.embed(run_dir, config(embedder=embedder, max_new_embeddings=39))
+    assert embedder.calls == 0 and not (run_dir / "vectors_hash.npy").exists()
+    assert corpus.embed(run_dir, config(embedder=embedder, max_new_embeddings=40))["computed"] == 40
+    assert corpus.embed(run_dir, config(embedder=embedder, max_new_embeddings=0))["computed"] == 0  # 저장한 벡터는 세지 않는다

@@ -21,6 +21,7 @@ def _config() -> corpus.CorpusConfig:
         max_requests=int(os.environ.get("CORPUS_MAX_REQUESTS", "200")),  # 편수를 모르는 학술지는 10회로 잡는다
         embedder=os.environ.get("CORPUS_EMBEDDER", "bge-m3"),
         kci=os.environ.get("CORPUS_KCI", "off"),
+        max_new_embeddings=int(os.environ["CORPUS_MAX_NEW_EMBEDDINGS"]) if os.environ.get("CORPUS_MAX_NEW_EMBEDDINGS") else None,
     )
 
 
@@ -35,7 +36,8 @@ def _step(name: str, previous: dict) -> dict:
     start_date=datetime(2026, 12, 27, tzinfo=UTC),
     catchup=False,  # 밀린 주를 한꺼번에 돌리지 않는다
     max_active_runs=1,
-    default_args={"retries": 2, "retry_delay": timedelta(minutes=5)},
+    # 429에서 다시 시도하면 안 되는 수동 실행은 CORPUS_RETRIES=0
+    default_args={"retries": int(os.environ.get("CORPUS_RETRIES", "2")), "retry_delay": timedelta(minutes=5)},
     tags=["corpus"],
 )
 def corpus_refresh():
